@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-space: #05070D;
+  --color-navy: #080F1C;
+  --color-surface: #0D1626;
+  --color-elevated: #121F32;
+  --color-line: #1C2B42;
+  --color-line-strong: #2A3F5F;
+  --color-cyan-accent: #00D9FF;
+  --color-aero-blue: #248BFF;
+  --color-ice: #8BE8FF;
+  --color-gold: #E5B85C;
+  --color-silver: #C7D1DE;
+  --color-ink: #EEF3F9;
+  --color-slate-muted: #8A9BB2;
+
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #05070D;
+    color: #C7D1DE;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    overflow-x: hidden;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: #EEF3F9;
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="range"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00D9FF;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom slim aerospace scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #080F1C;
+}
+::-webkit-scrollbar-thumb {
+  background: #1C2B42;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2A3F5F;
+}
+
+/* Range slider styling */
+input[type="range"].lunar-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #1C2B42;
+  height: 4px;
+  border-radius: 2px;
+}
+input[type="range"].lunar-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #00D9FF;
+  border: 2px solid #05070D;
+  cursor: pointer;
+}
+input[type="range"].lunar-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #00D9FF;
+  border: 2px solid #05070D;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

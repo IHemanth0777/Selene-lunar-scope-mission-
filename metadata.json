@@ -1,0 +1,6 @@
+{
+  "name": "SELENE × LUNAR-SCOPE",
+  "description": "Interactive 3D lunar exploration, satellite demonstration, NASA planetary data integration, and mission-control intelligence platform featuring 47 documented lunar landing records and live JPL Horizons ephemeris.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
